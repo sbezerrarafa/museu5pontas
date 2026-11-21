@@ -14,10 +14,10 @@
   const SIM_SPEED = 1.3;                         // unidades/s na simulação
   // p = posição no percurso (0..1). Em vídeo real: p = tempo / duração. look = direção do olhar (graus, mundo)
   const ROOMS = [
-    { name: 'Portal e pátio', p: 0.40, look: -90, yaw: 0, text: 'O pátio de pedra, com o mastro da bandeira, depois do portal de entrada.' },
-    { name: 'Ala leste', p: 0.58, look: 0, yaw: 0, text: 'A ala de telhado de barro com as exposições de fotografia e cartografia.' },
-    { name: 'Ala norte', p: 0.80, look: -90, yaw: 0, text: 'A ala dos fundos: salas de exposição e apoio ao acervo.' },
-    { name: 'Muralhas e baluartes', p: 0.97, look: 135, yaw: 0, text: 'As muralhas caiadas e os baluartes que protegiam o forte.' },
+    { name: 'Entrada e portal', p: 0.38, look: -90, yaw: 0, text: 'A entrada pela muralha e pela porta do casarão, que dá acesso ao pátio de palmeiras.' },
+    { name: 'Pátio de palmeiras', p: 0.58, look: -90, yaw: 0, text: 'O pátio interno, cercado pelas quatro alas do casarão, com palmeiras e piso de terra e tijolo.' },
+    { name: 'Ala norte', p: 0.70, look: -90, yaw: 0, text: 'A ala dos fundos, de dois pavimentos: salas de exposição e apoio ao acervo.' },
+    { name: 'Ala leste', p: 0.80, look: 0, yaw: 0, text: 'A ala de telhado de barro com as exposições de fotografia e cartografia.' },
   ];
 
   const fortRoot = buildFort();
@@ -164,8 +164,9 @@
     mg.fillStyle = '#efe6d2'; mg.fillRect(0, 0, MS, MS);
     mg.beginPath(); plan.outline.forEach((q, i) => i ? mg.lineTo(mx(q.x), my(-q.y)) : mg.moveTo(mx(q.x), my(-q.y))); mg.closePath();
     mg.fillStyle = '#fbf9f3'; mg.fill(); mg.strokeStyle = '#8a8272'; mg.lineWidth = 1.5; mg.stroke();
-    mg.fillStyle = '#55534f'; mg.fillRect(mx(-plan.iH), my(-plan.iH), plan.iH * 2 * SC, plan.iH * 2 * SC);
+    mg.fillStyle = '#55534f'; const L = plan.lot; mg.fillRect(mx(L.x0), my(L.z0), (L.x1 - L.x0) * SC, (L.z1 - L.z0) * SC);
     mg.fillStyle = '#b8522f'; plan.wings.forEach(w => mg.fillRect(mx(w.x0), my(w.z0), (w.x1 - w.x0) * SC, (w.z1 - w.z0) * SC));
+    if (plan.court) { mg.fillStyle = '#a5603f'; const c = plan.court; mg.fillRect(mx(c.x0), my(c.z0), (c.x1 - c.x0) * SC, (c.z1 - c.z0) * SC); }
     mg.setLineDash([3, 3]); mg.strokeStyle = '#e8541e'; mg.lineWidth = 1.5; mg.beginPath();
     samples.forEach((q, i) => i ? mg.lineTo(mx(q.x), my(q.z)) : mg.moveTo(mx(q.x), my(q.z))); mg.stroke(); mg.setLineDash([]);
     ROOMS.forEach((r, i) => {
@@ -184,7 +185,8 @@
 
   // ---- layout / visibilidade ----
   function resize() {
-    const w = box.clientWidth, h = box.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h;
+    const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
+    renderer.setSize(w, h, false); camera.aspect = w / h;
     camera.fov = w / h < 1 ? 85 : 75;   // retrato: campo de visão maior
     camera.updateProjectionMatrix();
   }

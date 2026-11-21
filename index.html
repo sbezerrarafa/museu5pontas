@@ -17,29 +17,70 @@
   <a href="#topo" class="brand"><img src="img/logo.png" alt="Museu da Cidade do Recife"></a>
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
   <nav>
+    <a href="#programacao">Programação</a>
     <a href="#museu">Museu</a>
-    <a href="#planta">Planta 3D</a>
-    <a href="#exposicoes">Exposições</a>
     <a href="#acervo">Acervo</a>
-    <a href="#tour" class="pill">Visita 360°</a>
+    <a href="#visita" class="pill">Visita virtual</a>
     <a href="#visite">Visite</a>
   </nav>
 </header>
 
-<!-- HERO -->
-<section class="hero" id="topo">
-  <canvas id="hero-canvas" aria-hidden="true"></canvas>
-  <div class="hero-text">
-    <p class="eyebrow">Forte das Cinco Pontas · Recife</p>
-    <h1>A história do Recife<br>em <em>cinco pontas</em></h1>
-    <p class="lead">Um museu dentro de uma fortaleza erguida pelos holandeses em 1630, com 250 mil imagens que contam a vida urbana, cultural e social da cidade.</p>
-    <div class="cta">
-      <a href="#tour" class="btn primary">Fazer visita virtual 360°</a>
-      <a href="#exposicoes" class="btn">Ver exposições</a>
+<!-- HERO: carrossel de destaques -->
+<section class="carousel" id="topo" aria-roledescription="carrossel" aria-label="Destaques do museu">
+  <h1 class="sr-only">Museu da Cidade do Recife · Forte das Cinco Pontas</h1>
+  <div class="slides">
+    <article class="slide on" style="--pos:50% 55%" aria-label="1 de 4">
+      <div class="slide-bg" style="background-image:url('img/chico.jpeg')" role="img" aria-label="Exposição Chico da Silva no Museu da Cidade do Recife"></div>
+      <div class="slide-inner">
+        <div class="slide-text">
+          <p class="eyebrow">Exposição · últimos dias</p>
+          <h2>Chico da Silva</h2>
+          <p class="lead">Últimos dias para ver a mostra no Museu da Cidade do Recife.</p>
+          <a class="btn primary" href="#programacao">Ver programação</a>
+        </div>
+      </div>
+    </article>
+    <article class="slide" style="--pos:50% 38%" aria-label="2 de 4">
+      <div class="slide-bg" style="background-image:url('img/prefeitos.jpeg')" role="img" aria-label="Cartaz da exposição Memória e gestão dos prefeitos do Recife"></div>
+      <div class="slide-inner">
+        <div class="slide-text">
+          <p class="eyebrow">Nova exposição</p>
+          <h2>Memória e gestão dos prefeitos</h2>
+          <p class="lead">A trajetória administrativa da capital, contada por quem a governou.</p>
+          <a class="btn primary" href="#programacao">Ver programação</a>
+        </div>
+      </div>
+    </article>
+    <article class="slide" style="--pos:50% 62%" aria-label="3 de 4">
+      <div class="slide-bg" style="background-image:url('img/festival.webp')" role="img" aria-label="Cartaz do festival Meu Forte é Cultura, com o desenho do forte"></div>
+      <div class="slide-inner">
+        <div class="slide-text">
+          <p class="eyebrow">Festival · entrada gratuita</p>
+          <h2>Meu Forte é Cultura</h2>
+          <p class="lead">Dois dias de programação gratuita ocupando o Forte das Cinco Pontas.</p>
+          <a class="btn primary" href="#programacao">Ver programação</a>
+        </div>
+      </div>
+    </article>
+    <article class="slide" style="--pos:50% 50%" aria-label="4 de 4">
+      <div class="slide-bg" style="background-image:url('img/leonardo.jpg')" role="img" aria-label="Item da Coleção Leonardo Dantas, do acervo do museu"></div>
+      <div class="slide-inner">
+        <div class="slide-text">
+          <p class="eyebrow">Acervo digital</p>
+          <h2>Coleção Leonardo Dantas</h2>
+          <p class="lead">1.361 itens para consultar, dentro de um acervo de 250 mil imagens do Recife.</p>
+          <a class="btn primary" href="#acervo">Explorar o acervo</a>
+        </div>
+      </div>
+    </article>
+  </div>
+  <div class="car-ctrl">
+    <div class="dots" id="car-dots" role="tablist" aria-label="Escolher destaque"></div>
+    <div class="arrows">
+      <button id="car-prev" aria-label="Destaque anterior">‹</button>
+      <button id="car-next" aria-label="Próximo destaque">›</button>
     </div>
   </div>
-  <div class="hero-hint" id="hero-hint">↻ arraste ou clique no forte para girar</div>
-  <div class="scroll-hint">role <span></span></div>
 </section>
 
 <div class="marquee" aria-hidden="true">
@@ -48,6 +89,32 @@
     <span>Museu da Cidade do Recife</span><span>★</span><span>Forte das Cinco Pontas</span><span>★</span><span>Entrada gratuita</span><span>★</span>
   </div>
 </div>
+
+<!-- PROGRAMAÇÃO -->
+<section class="section" id="programacao">
+  <div class="wrap">
+    <p class="eyebrow reveal">Programação e acervo</p>
+    <h2 class="reveal">O que está acontecendo no museu</h2>
+    <div class="cards two">
+      <article class="card tilt reveal">
+        <img src="img/aniversario.jpeg" alt="Aniversário de 489 anos do Recife" loading="lazy">
+        <div><span class="tag">Programação</span><h3>489 anos do Recife</h3><p>Celebração especial do aniversário da cidade, com programação no museu.</p></div>
+      </article>
+      <article class="card tilt reveal">
+        <img src="img/feira.jpeg" alt="Feira na Foz" loading="lazy">
+        <div><span class="tag">Evento</span><h3>Feira na Foz</h3><p>Edição especial, no museu, dedicada a Chico da Silva.</p></div>
+      </article>
+      <article class="card tilt reveal">
+        <img src="img/paco.jpeg" alt="Formação sobre memória e cidade" loading="lazy">
+        <div><span class="tag">Formação</span><h3>Recife, memória e reflexão urbana</h3><p>Formação sobre a cidade como espaço de cultura, memória e reflexão.</p></div>
+      </article>
+      <article class="card tilt reveal">
+        <img src="img/cartografia.jpg" alt="Catálogo do acervo cartográfico" loading="lazy">
+        <div><span class="tag">Acervo</span><h3>Catálogo do acervo cartográfico</h3><p>Disponível para download gratuito.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
 
 <!-- MUSEU -->
 <section class="section" id="museu">
@@ -63,75 +130,25 @@
       </ul>
     </div>
     <figure class="reveal tilt photo">
-      <img src="img/acervo.jpg" alt="Fotografia do acervo do Museu da Cidade do Recife">
-      <figcaption>Acervo fotográfico do MCR</figcaption>
+      <img src="img/acervo.jpg" alt="Capa de uma publicação do acervo do Museu da Cidade do Recife, Arquivos, 1942">
+      <figcaption>Acervo do Museu da Cidade do Recife</figcaption>
     </figure>
   </div>
 </section>
 
-<!-- MAQUETE 3D -->
-<section class="section sand" id="planta">
-  <div class="wrap">
-    <p class="eyebrow reveal">Planta interativa</p>
-    <h2 class="reveal">Explore o forte em 3D</h2>
-    <p class="reveal sub">Uma maquete esquemática da fortaleza: planta quadrada com quatro baluartes, fosso, portão e pátio interno. Clique nos pontos numerados e salte para a visita 360° daquela área.</p>
-    <div class="explorer reveal">
-      <div class="fort-view" id="fort-view">
-        <canvas id="fort-canvas"></canvas>
-        <div id="fort-labels"></div>
-        <button id="fort-reset" class="reset">↺ visão geral</button>
-        <div class="zoomctl"><button id="fort-zoom-in" aria-label="Aproximar">＋</button><button id="fort-zoom-out" aria-label="Afastar">－</button><button id="fort-tilt" aria-label="Inclinar câmera">⤢</button></div>
-      </div>
-      <aside class="spot-panel">
-        <h3 id="spot-name">Explore o forte</h3>
-        <p id="spot-text">Arraste para girar, use a roda para aproximar e clique nos pontos numerados.</p>
-        <button class="btn primary" id="spot-tour" hidden>Ver no tour 360° →</button>
-        <div class="spot-list" id="spot-list"></div>
-      </aside>
-    </div>
-    <p class="note">Modelo esquemático, não é um levantamento arquitetônico. Dá para refinar com a planta oficial do museu.</p>
-  </div>
-</section>
-
-<!-- EXPOSIÇÕES -->
-<section class="section" id="exposicoes">
-  <div class="wrap">
-    <p class="eyebrow reveal">Em cartaz e em destaque</p>
-    <h2 class="reveal">Exposições e programação</h2>
-    <div class="cards">
-      <article class="card tilt reveal">
-        <img src="img/chico.jpeg" alt="Exposição Chico da Silva">
-        <div><span class="tag">Exposição</span><h3>Chico da Silva</h3><p>Últimos dias para ver a mostra no Museu da Cidade do Recife.</p></div>
-      </article>
-      <article class="card tilt reveal">
-        <img src="img/prefeitos.jpeg" alt="Exposição sobre prefeitos do Recife">
-        <div><span class="tag">Exposição</span><h3>Memória e gestão dos prefeitos</h3><p>Uma nova mostra sobre a trajetória administrativa da capital.</p></div>
-      </article>
-      <article class="card tilt reveal">
-        <img src="img/festival.webp" alt="Festival Meu Forte é Cultura">
-        <div><span class="tag">Evento</span><h3>Meu Forte é Cultura</h3><p>Dois dias de programação gratuita ocupando o Forte das Cinco Pontas.</p></div>
-      </article>
-      <article class="card tilt reveal">
-        <img src="img/aniversario.jpeg" alt="Aniversário do Recife">
-        <div><span class="tag">Programação</span><h3>489 anos do Recife</h3><p>Celebração especial do aniversário da cidade no museu.</p></div>
-      </article>
-      <article class="card tilt reveal">
-        <img src="img/feira.jpeg" alt="Feira na Foz">
-        <div><span class="tag">Evento</span><h3>Feira na Foz</h3><p>Edição especial dedicada a Chico da Silva.</p></div>
-      </article>
-      <article class="card tilt reveal">
-        <img src="img/paco.jpeg" alt="Formação no Paço do Frevo">
-        <div><span class="tag">Formação</span><h3>Recife, memória e reflexão urbana</h3><p>Formação sobre a cidade como espaço de cultura e memória.</p></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- TOUR 360 -->
-<section class="section sand" id="tour">
+<!-- VISITA VIRTUAL: sobrevoo, maquete 3D e caminhada 360° em abas -->
+<section class="section sand" id="visita">
   <div class="wrap">
     <p class="eyebrow reveal">Visita virtual</p>
-    <h2 class="reveal">Passeie pelo museu em 360°</h2>
+    <h2 class="reveal">Conheça o forte de três jeitos</h2>
+    <div class="vtabs reveal" role="tablist" aria-label="Formas de visitar">
+      <button role="tab" class="on" data-tab="tour" aria-selected="true"><b>1</b>Caminhada 360°</button>
+      <button role="tab" data-tab="planta" aria-selected="false"><b>2</b>Maquete 3D</button>
+      <button role="tab" data-tab="sobrevoo" aria-selected="false"><b>3</b>Sobrevoo</button>
+    </div>
+    <div class="vpanel" id="vp-tour" role="tabpanel">
+      <div>
+    <h3 class="panel-title">Passeie pelo museu em 360°</h3>
     <p class="reveal sub">Caminhe pelo forte: segure o botão Andar (ou a tecla W), volte com S, arraste para olhar ao redor e use o minimapa para pular de lugar.</p>
 
     <div class="tour reveal" id="tour-box">
@@ -157,6 +174,47 @@
     <div class="rooms" id="rooms"></div>
     <p class="note">Toque ou clique nos números para visitar cada espaço. Boa visita!</p>
   </div>
+    </div>
+    <div class="vpanel" id="vp-planta" role="tabpanel" hidden>
+      <div>
+    <h3 class="panel-title">Explore o forte em 3D</h3>
+    <p class="reveal sub">Uma maquete esquemática da fortaleza: planta quadrada com quatro baluartes, o casarão com pátio de palmeiras e o portão de entrada. Clique nos pontos numerados e salte para a visita 360° daquela área.</p>
+    <div class="explorer reveal">
+      <div class="fort-view" id="fort-view">
+        <canvas id="fort-canvas"></canvas>
+        <div id="fort-labels"></div>
+        <button id="fort-reset" class="reset">↺ visão geral</button>
+        <div class="zoomctl"><button id="fort-zoom-in" aria-label="Aproximar">＋</button><button id="fort-zoom-out" aria-label="Afastar">－</button><button id="fort-tilt" aria-label="Inclinar câmera">⤢</button></div>
+      </div>
+      <aside class="spot-panel">
+        <h3 id="spot-name">Explore o forte</h3>
+        <p id="spot-text">Arraste para girar, use a roda para aproximar e clique nos pontos numerados.</p>
+        <button class="btn primary" id="spot-tour" hidden>Ver no tour 360° →</button>
+        <div class="spot-list" id="spot-list"></div>
+      </aside>
+    </div>
+    <p class="note">Modelo esquemático, não é um levantamento arquitetônico. Dá para refinar com a planta oficial do museu.</p>
+  </div>
+    </div>
+    <div class="vpanel" id="vp-sobrevoo" role="tabpanel" hidden>
+      <div class="grid2">
+    <div class="reveal">
+      <h3 class="panel-title">O forte visto do alto</h3>
+      <p>Um passeio de drone pelo Forte das Cinco Pontas: o pátio de palmeiras, os telhados de barro, as muralhas brancas e os baluartes de pedra, com o bairro de São José ao redor.</p>
+      <div class="chapters" id="chapters" aria-label="Capítulos do vídeo"></div>
+      <p class="credit">Imagens aéreas: @fjproducoesaereas</p>
+    </div>
+    <div class="reveal drone-wrap">
+      <div class="drone-frame">
+        <video id="drone" controls playsinline preload="metadata" poster="img/drone-capa.jpg">
+          <source src="video/drone-forte.mp4" type="video/mp4">
+          Seu navegador não reproduz este vídeo.
+        </video>
+      </div>
+    </div>
+  </div>
+    </div>
+      </div>
 </section>
 
 <!-- ACERVO -->
@@ -177,22 +235,28 @@
 </section>
 
 <!-- VISITE -->
-<section class="section dark" id="visite">
-  <div class="wrap grid2">
-    <div class="reveal">
-      <p class="eyebrow">Visite</p>
-      <h2>Venha conhecer o forte</h2>
-      <p>Praça das Cinco Pontas, s/n · São José · Recife-PE · CEP 50020-500</p>
-      <dl class="info">
-        <dt>Quarta a sexta</dt><dd>10h às 17h</dd>
-        <dt>Sábados e domingos</dt><dd>10h às 16h</dd>
-        <dt>Entrada</dt><dd>Gratuita</dd>
-        <dt>Telefone</dt><dd>(81) 3355-9830</dd>
-      </dl>
-      <p class="small">Confirme horários no site oficial antes da visita.</p>
-    </div>
-    <div class="reveal map">
-      <iframe title="Mapa" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-34.8885%2C-8.0680%2C-34.8760%2C-8.0600&layer=mapnik"></iframe>
+<section class="section sand" id="visite">
+  <div class="wrap">
+    <div class="visit-card reveal">
+      <div class="visit-info">
+        <p class="eyebrow">Visite</p>
+        <h2>Venha conhecer o forte</h2>
+        <p class="visit-addr">Praça das Cinco Pontas, s/n<br>São José · Recife-PE · CEP 50020-500</p>
+        <dl class="visit-hours">
+          <div><dt>Quarta a sexta</dt><dd>10h às 17h</dd></div>
+          <div><dt>Sábados e domingos</dt><dd>10h às 16h</dd></div>
+          <div><dt>Entrada</dt><dd>Gratuita</dd></div>
+          <div><dt>Telefone</dt><dd>(81) 3355-9830</dd></div>
+        </dl>
+        <div class="visit-actions">
+          <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=Forte+das+Cinco+Pontas+Recife" target="_blank" rel="noopener">Como chegar</a>
+          <a class="btn" href="tel:+558133559830">Ligar</a>
+        </div>
+        <p class="small">Confirme horários no site oficial antes da visita.</p>
+      </div>
+      <div class="visit-map">
+        <iframe title="Mapa com a localização do Forte das Cinco Pontas" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-34.8838%2C-8.0750%2C-34.8768%2C-8.0680&layer=mapnik&marker=-8.0718%2C-34.8809"></iframe>
+      </div>
     </div>
   </div>
 </section>
@@ -203,9 +267,11 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="js/fort.js"></script>
-<script src="js/hero.js"></script>
 <script src="js/explorer.js"></script>
 <script src="js/tour.js"></script>
+<script src="js/tabs.js"></script>
+<script src="js/carousel.js"></script>
+<script src="js/media.js"></script>
 <script src="js/ui.js"></script>
 </body>
 </html>

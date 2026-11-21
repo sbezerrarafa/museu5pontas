@@ -90,7 +90,7 @@
   tourBtn.onclick = () => {
     if (current === null) return;
     document.dispatchEvent(new CustomEvent('tour-goto', { detail: spots[current].room }));
-    document.getElementById('tour').scrollIntoView({ behavior: 'smooth' });
+    document.dispatchEvent(new CustomEvent('show-tab', { detail: 'tour' }));
   };
   document.getElementById('fort-reset').onclick = () => {
     current = null; goalTarget.set(0, 0.5, 0); gTheta = theta + 0; gPhi = 1.0; gDist = 38; auto = true;
@@ -100,7 +100,7 @@
   };
 
   function resize() {
-    const w = box.clientWidth, h = box.clientHeight;
+    const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
   }
   addEventListener('resize', resize); resize();

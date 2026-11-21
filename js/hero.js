@@ -36,6 +36,7 @@
   let k = 1;
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight;      // no celular o canvas é só a faixa de cima do hero
+    if (!w || !h) return;                                        // oculto (modo "Sobrevoo real")
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     const wide = hero.clientWidth > 860;
@@ -79,7 +80,7 @@
   let prevMs = performance.now();
   (function loop() {
     requestAnimationFrame(loop);
-    if (!visible) return;
+    if (!visible || !canvas.offsetWidth) return;
     const t = clock.getElapsedTime();
     const nowMs = performance.now(), dt = Math.min((nowMs - prevMs) / 1000, 0.05); prevMs = nowMs;
     if (!drag) {
