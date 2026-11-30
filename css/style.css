@@ -40,7 +40,8 @@ a{color:inherit}
 
 /* MARQUEE */
 .marquee{background:var(--accent);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0}
-.track{display:inline-flex;gap:34px;animation:marq 28s linear infinite;font-family:var(--serif);font-size:1.4rem;font-weight:600}
+.grp{display:flex;gap:34px;padding-right:34px;flex:none}
+.track{display:inline-flex;will-change:transform;animation:marq 28s linear infinite;font-family:var(--serif);font-size:1.4rem;font-weight:600}
 @keyframes marq{to{transform:translateX(-50%)}}
 
 /* SECTIONS */
@@ -115,6 +116,7 @@ footer{background:#2a2118;color:#bfb49c;text-align:center;padding:30px;font-size
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
+  .marquee .track{animation:marq 40s linear infinite!important}   /* faixa lenta continua rolando */
 }
 
 /* EXPLORADOR 3D */
